@@ -1,0 +1,11 @@
+<h1>Edit Product</h1>
+
+<form action="/update/<%= data._id %>?_method=patch" method="post">
+    P Name:
+    <input type="text" name="pname"  value="<%= data.pname %>"><br>
+    P Img:
+    <input type="text" name="pimage"  value="<%= data.pimage %>"><br>
+    Price:
+    <input type="text" name="price" value="<%= data.price %>"><br>
+    <button type="submit">Submit</button>
+</form>

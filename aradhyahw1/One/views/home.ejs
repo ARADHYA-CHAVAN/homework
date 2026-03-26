@@ -1,0 +1,28 @@
+<p>
+    Welcome <%= username %>,
+</p>
+
+<a href="/add">+ Add</a> <br>
+
+<a href="/logout">Logout</a>
+
+<table>
+    <tr>
+        <th>Name</th>
+        <th>Image</th>
+        <th>Price</th>
+        <th>Action</th>
+    </tr>
+    <% data.forEach(d => { %>
+     <tr>
+        <td><%= d.pname %></td>
+        <td><img src="<%= d.pimage %>"  height="100" width="100"></td>
+        <td><%= d.price %></td>
+        <td>  <a href="/update/<%= d._id %>">Edit</a> |
+     <form action="/delete/<%= d._id %>?_method=delete" method="post">
+        <button type="submit">Delete</button>
+     </form> 
+    </td>
+     </tr>
+    <% }) %>
+</table>
